@@ -1,0 +1,36 @@
+{
+  "name": "@liftbay/expo-plugin",
+  "version": "0.1.0",
+  "description": "Expo config plugin that points expo-updates at Liftbay and sets the update channel per build.",
+  "keywords": [
+    "expo",
+    "expo-plugin",
+    "expo-updates",
+    "ota",
+    "liftbay",
+    "react-native"
+  ],
+  "homepage": "https://liftbay.dev/docs",
+  "bugs": {
+    "url": "https://github.com/liftbay/expo-plugin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liftbay/expo-plugin.git"
+  },
+  "license": "Apache-2.0",
+  "author": "Liftbay",
+  "main": "app.plugin.js",
+  "files": [
+    "app.plugin.js",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "expo-updates": "*"
+  }
+}

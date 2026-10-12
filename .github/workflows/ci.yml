@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: node -e "const p=require('./app.plugin.js'); const c=p({}, {updatesUrl:'https://u.liftbay.dev/ota/expo/x'}); if (c.updates.url !== 'https://u.liftbay.dev/ota/expo/x') process.exit(1)"
+      - run: npm pack --dry-run
