@@ -23,6 +23,9 @@ module.exports = function withLiftbay(config, props = {}) {
     enabled: config.updates?.enabled ?? true,
     checkAutomatically: config.updates?.checkAutomatically ?? "ON_LOAD",
     fallbackToCacheTimeout: config.updates?.fallbackToCacheTimeout ?? 0,
+    // Download a small binary patch of the JS bundle instead of the whole file (expo-updates 0.29+/SDK 55,
+    // on by default from SDK 56). The app falls back to the whole file if a patch can't be applied.
+    enableBsdiffPatchSupport: config.updates?.enableBsdiffPatchSupport ?? true,
     requestHeaders: { ...config.updates?.requestHeaders, "expo-channel-name": channel },
     ...(props.codeSigningCertificate
       ? {

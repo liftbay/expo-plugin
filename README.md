@@ -27,7 +27,7 @@ npm install @liftbay/expo-plugin
 
 Liftbay builds set `LIFTBAY_CHANNEL` from the build profile, so each profile's binary asks its own channel for updates. `LIFTBAY_UPDATES_URL` overrides `updatesUrl`.
 
-The plugin sets `updates.url`, the `expo-channel-name` request header and, if you haven't, a `runtimeVersion` policy of `appVersion`. expo-updates' own prebuild step writes them into `Expo.plist` and `AndroidManifest.xml`.
+The plugin sets `updates.url`, the `expo-channel-name` request header, `updates.enableBsdiffPatchSupport` (so devices download a small patch of the JS bundle instead of the whole file; set it to `false` to turn that off) and, if you haven't, a `runtimeVersion` policy of `appVersion`. expo-updates' own prebuild step writes them into `Expo.plist` and `AndroidManifest.xml`.
 
 ## License
 
